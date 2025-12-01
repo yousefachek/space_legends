@@ -1,0 +1,123 @@
+/* Default Bootstrap overrides and minimal custom styles */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #ffffff;
+    color: #212529;
+}
+
+/* Navbar standard Bootstrap dark */
+.navbar-dark.bg-dark {
+    background-color: #343a40 !important;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+/* Cards with subtle shadow */
+.card {
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.125);
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+}
+
+.card-title {
+    color: #212529;
+}
+
+.card-text {
+    color: #495057;
+}
+
+/* Buttons with Bootstrap colors */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Headings default Bootstrap colors */
+h1, h2, h5 {
+    color: #212529;
+}
+
+/* Links standard Bootstrap links */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Pagination with Bootstrap default styles */
+.pagination .page-link {
+    background-color: #ffffff;
+    border-color: #dee2e6;
+    color: #007bff;
+}
+
+.pagination .page-link:hover, 
+.pagination .page-item.active .page-link {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+/* Container base max width */
+.container {
+    max-width: 1140px;
+}
+
+/* Image styling standard Bootstrap */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+
+/* Text-muted standard */
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Remove custom shadows and glows */
+
+/* Image gallery styling */
+.row.my-4 img {
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.5);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    max-height: 150px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.row.my-4 img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.9);
+}
+
+@media (max-width: 576px) {
+    .row.my-4 div[class*="col-"] {
+        max-height: 130px;
+        overflow: hidden;
+    }
+}

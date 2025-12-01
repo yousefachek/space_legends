@@ -1,6 +1,7 @@
 <?php
 require_once 'controller/ArticleController.php';
 require_once 'controller/CategoryController.php';
+require_once 'controller/CommentController.php';
 
 $action = isset($_GET['action']) ? $_GET['action'] : 'home';
 $id = isset($_GET['id']) ? (int)$_GET['id'] : null;
@@ -17,6 +18,36 @@ switch ($action) {
     case 'article':
         if ($id) {
             $articleController->show($id);
+            $commentController = new CommentController();
+            $commentController->listByArticle($id);
+        } else {
+            header('Location: index.php');
+        }
+        break;
+    case 'add_comment':
+        $commentController = new CommentController();
+        $commentController->add();
+        break;
+    case 'edit_comment':
+        if ($id) {
+            $commentController = new CommentController();
+            $commentController->editForm($id);
+        } else {
+            header('Location: index.php');
+        }
+        break;
+    case 'update_comment':
+        if ($id) {
+            $commentController = new CommentController();
+            $commentController->update($id);
+        } else {
+            header('Location: index.php');
+        }
+        break;
+    case 'delete_comment':
+        if ($id) {
+            $commentController = new CommentController();
+            $commentController->delete($id);
         } else {
             header('Location: index.php');
         }
@@ -75,6 +106,10 @@ switch ($action) {
         } else {
             header('Location: index.php?action=manage_categories');
         }
+        break;
+    case 'list_comments':
+        $commentController = new CommentController();
+        $commentController->list();
         break;
 
     default:
